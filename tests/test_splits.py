@@ -10,6 +10,7 @@ from src.data.eurosat import (
     filter_by_classes,
     remap_labels,
     sample_k_shot,
+    sample_val_split,
     stratified_split,
 )
 
@@ -83,6 +84,16 @@ def test_k_shot_sampler() -> None:
             assert np.all(np.isin(previous, support))  # nested across k
             previous = support
     assert not np.array_equal(sample_k_shot(train, targets, 16, 42), sample_k_shot(train, targets, 16, 123))
+
+
+def test_few_shot_validation() -> None:
+    targets = synthetic_targets()
+    train, val, _ = stratified_split(targets, seed=42)
+    for k in SHOTS:
+        val_idx = sample_val_split(val, targets, k, seed=42, val_shots=4)
+        assert np.array_equal(np.bincount(targets[val_idx], minlength=NUM_CLASSES), np.full(NUM_CLASSES, min(k, 4)))
+        assert np.all(np.isin(val_idx, val)) and not np.intersect1d(val_idx, train).size
+    assert np.array_equal(sample_val_split(val, targets, 16, seed=42, val_shots=None), val)
 
 
 def test_k_shot_raises_when_class_too_small() -> None:

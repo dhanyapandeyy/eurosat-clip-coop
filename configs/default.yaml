@@ -16,6 +16,8 @@ data:
 fewshot:
   shots: [1, 4, 8, 16]
   seeds: [42, 123, 2026]
+  # Validation uses min(k, val_shots) images per class from the val pool; null = full val split (ablation).
+  val_shots: 4
 
 zeroshot:
   templates:
@@ -34,14 +36,16 @@ coop:
   lr: 0.002
   momentum: 0.9
   weight_decay: 0.0005
+  # Zhou et al. (IJCV 2022): one epoch at a constant 1e-5, then cosine annealing from lr.
   warmup_epochs: 1
+  warmup_type: constant
   warmup_lr: 1.0e-5
   batch_size: 32
   epochs:
     1: 50
     4: 100
-    8: 100
-    16: 100
+    8: 200
+    16: 200
 
 base_to_novel:
   shots: 16

@@ -101,6 +101,19 @@ def sample_k_shot(
     return np.sort(np.concatenate(chosen))
 
 
+def sample_val_split(
+    val: np.ndarray,
+    targets: np.ndarray,
+    k: int,
+    seed: int,
+    val_shots: int | None,
+) -> np.ndarray:
+    """Few-shot validation set of min(k, val_shots) per class; val_shots=None returns the full val pool."""
+    if val_shots is None:
+        return np.sort(np.asarray(val))
+    return sample_k_shot(val, targets, min(k, val_shots), seed)
+
+
 def base_novel_classes(num_classes: int = NUM_CLASSES, num_base: int = 5) -> tuple[np.ndarray, np.ndarray]:
     classes = np.arange(num_classes)
     return classes[:num_base], classes[num_base:]
