@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project artifacts
+/data/
+/cache/
+/checkpoints/
+*.pt
+*.npz
+.DS_Store

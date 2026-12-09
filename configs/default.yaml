@@ -1,0 +1,55 @@
+model:
+  name: openai/clip-vit-base-patch16
+  embed_dim: 512
+  context_length: 77
+
+data:
+  root: data
+  download: true
+  image_size: 224
+  split_seed: 42
+  train_frac: 0.6
+  val_frac: 0.1
+  feature_batch_size: 256
+  num_workers: 2
+
+fewshot:
+  shots: [1, 4, 8, 16]
+  seeds: [42, 123, 2026]
+
+zeroshot:
+  templates:
+    - "{}"
+    - "a photo of {}."
+    - "a centered satellite photo of {}."
+    - "a satellite image of {}."
+
+linear_probe:
+  C_grid: [0.01, 0.1, 1.0, 10.0, 100.0]
+  max_iter: 1000
+
+coop:
+  n_ctx: 16
+  ctx_init_std: 0.02
+  lr: 0.002
+  momentum: 0.9
+  weight_decay: 0.0005
+  warmup_epochs: 1
+  warmup_lr: 1.0e-5
+  batch_size: 32
+  epochs:
+    1: 50
+    4: 100
+    8: 100
+    16: 100
+
+base_to_novel:
+  shots: 16
+  num_base: 5
+  template: "a centered satellite photo of {}."
+
+paths:
+  results: results
+  figures: results/figures
+  cache: cache
+  checkpoints: checkpoints
