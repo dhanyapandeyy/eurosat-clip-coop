@@ -24,6 +24,10 @@ def confusion_matrix(preds: torch.Tensor, labels: torch.Tensor, num_classes: int
     return torch.bincount(flat, minlength=num_classes**2).reshape(num_classes, num_classes)
 
 
+def harmonic_mean(base: float, novel: float) -> float:
+    return 2.0 * base * novel / (base + novel) if base + novel > 0 else 0.0
+
+
 def mean_std(values: Sequence[float]) -> dict[str, float]:
     # Population std (ddof=0), matching CoOp's parse_test_res.py.
     arr = np.asarray(values, dtype=np.float64)
