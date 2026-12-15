@@ -1,0 +1,84 @@
+{
+  "model": "openai/clip-vit-base-patch16",
+  "split_seed": 42,
+  "num_test": 8100,
+  "num_classes": 10,
+  "logit_scale": 100.0,
+  "templates": {
+    "{}": {
+      "top1": 46.62962853908539,
+      "per_class": {
+        "annual crop land": 69.55555725097656,
+        "forest": 7.777777671813965,
+        "herbaceous vegetation land": 0.3333333432674408,
+        "highway or road": 58.66666793823242,
+        "industrial buildings": 70.53333282470703,
+        "pasture land": 1.6666666269302368,
+        "permanent crop land": 16.266666412353516,
+        "residential buildings": 94.11111450195312,
+        "river": 37.20000076293945,
+        "sea or lake": 94.55555725097656
+      }
+    },
+    "a photo of {}.": {
+      "top1": 41.061729192733765,
+      "per_class": {
+        "annual crop land": 71.44444274902344,
+        "forest": 11.44444465637207,
+        "herbaceous vegetation land": 3.555555582046509,
+        "highway or road": 73.06666564941406,
+        "industrial buildings": 82.80000305175781,
+        "pasture land": 0.1666666716337204,
+        "permanent crop land": 20.0,
+        "residential buildings": 85.22222137451172,
+        "river": 17.733333587646484,
+        "sea or lake": 36.44444274902344
+      }
+    },
+    "a centered satellite photo of {}.": {
+      "top1": 47.777777910232544,
+      "per_class": {
+        "annual crop land": 68.22222137451172,
+        "forest": 36.11111068725586,
+        "herbaceous vegetation land": 6.666666507720947,
+        "highway or road": 71.5999984741211,
+        "industrial buildings": 80.26667022705078,
+        "pasture land": 53.16666793823242,
+        "permanent crop land": 13.333333015441895,
+        "residential buildings": 95.55555725097656,
+        "river": 46.0,
+        "sea or lake": 12.0
+      }
+    },
+    "a satellite image of {}.": {
+      "top1": 47.740739583969116,
+      "per_class": {
+        "annual crop land": 57.33333206176758,
+        "forest": 40.33333206176758,
+        "herbaceous vegetation land": 0.3333333432674408,
+        "highway or road": 71.46666717529297,
+        "industrial buildings": 82.53333282470703,
+        "pasture land": 59.16666793823242,
+        "permanent crop land": 7.4666666984558105,
+        "residential buildings": 95.22222137451172,
+        "river": 53.20000076293945,
+        "sea or lake": 18.11111068725586
+      }
+    },
+    "ensemble": {
+      "top1": 45.41975259780884,
+      "per_class": {
+        "annual crop land": 67.0,
+        "forest": 27.55555534362793,
+        "herbaceous vegetation land": 0.7777777910232544,
+        "highway or road": 72.0,
+        "industrial buildings": 83.19999694824219,
+        "pasture land": 9.833333015441895,
+        "permanent crop land": 13.733333587646484,
+        "residential buildings": 94.44444274902344,
+        "river": 48.400001525878906,
+        "sea or lake": 31.33333396911621
+      }
+    }
+  }
+}

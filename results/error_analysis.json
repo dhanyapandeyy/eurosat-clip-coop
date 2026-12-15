@@ -1,0 +1,2148 @@
+{
+  "classnames": [
+    "annual crop land",
+    "forest",
+    "herbaceous vegetation land",
+    "highway or road",
+    "industrial buildings",
+    "pasture land",
+    "permanent crop land",
+    "residential buildings",
+    "river",
+    "sea or lake"
+  ],
+  "num_test": 8100,
+  "methods": {
+    "zeroshot": {
+      "top1": 47.777777910232544,
+      "error_rate": 52.222222089767456,
+      "num_errors": 4230,
+      "per_class_accuracy": {
+        "annual crop land": 68.22222137451172,
+        "forest": 36.11111068725586,
+        "herbaceous vegetation land": 6.666666507720947,
+        "highway or road": 71.5999984741211,
+        "industrial buildings": 80.26667022705078,
+        "pasture land": 53.16666793823242,
+        "permanent crop land": 13.333333015441895,
+        "residential buildings": 95.55555725097656,
+        "river": 46.0,
+        "sea or lake": 12.0
+      },
+      "confusion_matrix": [
+        [
+          614,
+          16,
+          15,
+          132,
+          62,
+          12,
+          15,
+          31,
+          0,
+          3
+        ],
+        [
+          19,
+          325,
+          39,
+          452,
+          2,
+          12,
+          2,
+          2,
+          1,
+          46
+        ],
+        [
+          17,
+          440,
+          60,
+          173,
+          0,
+          143,
+          23,
+          6,
+          28,
+          10
+        ],
+        [
+          43,
+          1,
+          2,
+          537,
+          71,
+          52,
+          3,
+          41,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          1,
+          602,
+          1,
+          0,
+          140,
+          0,
+          0
+        ],
+        [
+          171,
+          24,
+          19,
+          21,
+          10,
+          319,
+          25,
+          3,
+          1,
+          7
+        ],
+        [
+          354,
+          30,
+          16,
+          31,
+          55,
+          100,
+          100,
+          58,
+          6,
+          0
+        ],
+        [
+          4,
+          21,
+          0,
+          1,
+          13,
+          0,
+          1,
+          860,
+          0,
+          0
+        ],
+        [
+          53,
+          16,
+          2,
+          168,
+          60,
+          43,
+          15,
+          27,
+          345,
+          21
+        ],
+        [
+          100,
+          2,
+          3,
+          637,
+          6,
+          33,
+          2,
+          4,
+          5,
+          108
+        ]
+      ],
+      "confusion_matrix_normalized": [
+        [
+          0.6822222471237183,
+          0.017777778208255768,
+          0.01666666753590107,
+          0.14666666090488434,
+          0.06888888776302338,
+          0.013333333656191826,
+          0.01666666753590107,
+          0.03444444388151169,
+          0.0,
+          0.0033333334140479565
+        ],
+        [
+          0.021111110225319862,
+          0.3611111044883728,
+          0.04333333298563957,
+          0.5022222399711609,
+          0.002222222276031971,
+          0.013333333656191826,
+          0.002222222276031971,
+          0.002222222276031971,
+          0.0011111111380159855,
+          0.05111110955476761
+        ],
+        [
+          0.018888888880610466,
+          0.4888888895511627,
+          0.06666667014360428,
+          0.1922222226858139,
+          0.0,
+          0.15888889133930206,
+          0.025555554777383804,
+          0.006666666828095913,
+          0.031111111864447594,
+          0.011111111380159855
+        ],
+        [
+          0.0573333315551281,
+          0.0013333333190530539,
+          0.0026666666381061077,
+          0.7160000205039978,
+          0.09466666728258133,
+          0.06933332979679108,
+          0.004000000189989805,
+          0.054666668176651,
+          0.0,
+          0.0
+        ],
+        [
+          0.006666666828095913,
+          0.0,
+          0.0013333333190530539,
+          0.0013333333190530539,
+          0.8026666641235352,
+          0.0013333333190530539,
+          0.0,
+          0.18666666746139526,
+          0.0,
+          0.0
+        ],
+        [
+          0.2849999964237213,
+          0.03999999910593033,
+          0.03166666626930237,
+          0.03500000014901161,
+          0.01666666753590107,
+          0.5316666960716248,
+          0.0416666679084301,
+          0.004999999888241291,
+          0.0016666667070239782,
+          0.011666666716337204
+        ],
+        [
+          0.47200000286102295,
+          0.03999999910593033,
+          0.02133333310484886,
+          0.041333332657814026,
+          0.07333333045244217,
+          0.13333334028720856,
+          0.13333334028720856,
+          0.07733333110809326,
+          0.00800000037997961,
+          0.0
+        ],
+        [
+          0.004444444552063942,
+          0.023333333432674408,
+          0.0,
+          0.0011111111380159855,
+          0.014444444328546524,
+          0.0,
+          0.0011111111380159855,
+          0.9555555582046509,
+          0.0,
+          0.0
+        ],
+        [
+          0.07066666334867477,
+          0.02133333310484886,
+          0.0026666666381061077,
+          0.2240000069141388,
+          0.07999999821186066,
+          0.0573333315551281,
+          0.019999999552965164,
+          0.035999998450279236,
+          0.46000000834465027,
+          0.02800000086426735
+        ],
+        [
+          0.1111111119389534,
+          0.002222222276031971,
+          0.0033333334140479565,
+          0.7077777981758118,
+          0.006666666828095913,
+          0.036666665226221085,
+          0.002222222276031971,
+          0.004444444552063942,
+          0.0055555556900799274,
+          0.11999999731779099
+        ]
+      ],
+      "most_confused_pairs": [
+        {
+          "true_id": 9,
+          "pred_id": 3,
+          "true_class": "sea or lake",
+          "pred_class": "highway or road",
+          "count": 637,
+          "row_rate": 0.7077777777777777
+        },
+        {
+          "true_id": 1,
+          "pred_id": 3,
+          "true_class": "forest",
+          "pred_class": "highway or road",
+          "count": 452,
+          "row_rate": 0.5022222222222222
+        },
+        {
+          "true_id": 2,
+          "pred_id": 1,
+          "true_class": "herbaceous vegetation land",
+          "pred_class": "forest",
+          "count": 440,
+          "row_rate": 0.4888888888888889
+        },
+        {
+          "true_id": 6,
+          "pred_id": 0,
+          "true_class": "permanent crop land",
+          "pred_class": "annual crop land",
+          "count": 354,
+          "row_rate": 0.472
+        },
+        {
+          "true_id": 2,
+          "pred_id": 3,
+          "true_class": "herbaceous vegetation land",
+          "pred_class": "highway or road",
+          "count": 173,
+          "row_rate": 0.1922222222222222
+        },
+        {
+          "true_id": 5,
+          "pred_id": 0,
+          "true_class": "pasture land",
+          "pred_class": "annual crop land",
+          "count": 171,
+          "row_rate": 0.285
+        },
+        {
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "count": 168,
+          "row_rate": 0.224
+        },
+        {
+          "true_id": 2,
+          "pred_id": 5,
+          "true_class": "herbaceous vegetation land",
+          "pred_class": "pasture land",
+          "count": 143,
+          "row_rate": 0.15888888888888889
+        },
+        {
+          "true_id": 4,
+          "pred_id": 7,
+          "true_class": "industrial buildings",
+          "pred_class": "residential buildings",
+          "count": 140,
+          "row_rate": 0.18666666666666668
+        },
+        {
+          "true_id": 0,
+          "pred_id": 3,
+          "true_class": "annual crop land",
+          "pred_class": "highway or road",
+          "count": 132,
+          "row_rate": 0.14666666666666667
+        }
+      ],
+      "highest_confidence_failures": [
+        {
+          "global_index": 22349,
+          "test_position": 6695,
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "confidence": 0.9770197868347168,
+          "true_prob": 0.000886538065969944,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.9770197868347168
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.009390756487846375
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.006766772363334894
+            }
+          ]
+        },
+        {
+          "global_index": 23558,
+          "test_position": 7067,
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "confidence": 0.9562228322029114,
+          "true_prob": 0.002064672065898776,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.9562228322029114
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.009596256539225578
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.009540321305394173
+            }
+          ]
+        },
+        {
+          "global_index": 21941,
+          "test_position": 6580,
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "confidence": 0.9540954828262329,
+          "true_prob": 0.008992117829620838,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.9540954828262329
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.012859553098678589
+            },
+            {
+              "class_id": 6,
+              "class_name": "permanent crop land",
+              "prob": 0.009365905076265335
+            }
+          ]
+        },
+        {
+          "global_index": 25307,
+          "test_position": 7589,
+          "true_id": 9,
+          "pred_id": 3,
+          "true_class": "sea or lake",
+          "pred_class": "highway or road",
+          "confidence": 0.9465615153312683,
+          "true_prob": 0.0009904399048537016,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.9465615153312683
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.012517833150923252
+            },
+            {
+              "class_id": 4,
+              "class_name": "industrial buildings",
+              "prob": 0.007755247410386801
+            }
+          ]
+        },
+        {
+          "global_index": 22055,
+          "test_position": 6617,
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "confidence": 0.9348500967025757,
+          "true_prob": 0.010801234282553196,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.9348500967025757
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.01570434495806694
+            },
+            {
+              "class_id": 8,
+              "class_name": "river",
+              "prob": 0.010801234282553196
+            }
+          ]
+        },
+        {
+          "global_index": 13641,
+          "test_position": 4081,
+          "true_id": 4,
+          "pred_id": 7,
+          "true_class": "industrial buildings",
+          "pred_class": "residential buildings",
+          "confidence": 0.9254316091537476,
+          "true_prob": 0.059764910489320755,
+          "top3": [
+            {
+              "class_id": 7,
+              "class_name": "residential buildings",
+              "prob": 0.9254316091537476
+            },
+            {
+              "class_id": 4,
+              "class_name": "industrial buildings",
+              "prob": 0.059764910489320755
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.006300461478531361
+            }
+          ]
+        },
+        {
+          "global_index": 22581,
+          "test_position": 6776,
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "confidence": 0.9195496439933777,
+          "true_prob": 0.010298280976712704,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.9195496439933777
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.017056375741958618
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.01645990088582039
+            }
+          ]
+        },
+        {
+          "global_index": 23823,
+          "test_position": 7150,
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "confidence": 0.916481077671051,
+          "true_prob": 0.03881659358739853,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.916481077671051
+            },
+            {
+              "class_id": 8,
+              "class_name": "river",
+              "prob": 0.03881659358739853
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.02903006039559841
+            }
+          ]
+        },
+        {
+          "global_index": 21920,
+          "test_position": 6571,
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "confidence": 0.9120247960090637,
+          "true_prob": 0.005907469429075718,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.9120247960090637
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.03458835929632187
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.014593960717320442
+            }
+          ]
+        },
+        {
+          "global_index": 11504,
+          "test_position": 3452,
+          "true_id": 4,
+          "pred_id": 7,
+          "true_class": "industrial buildings",
+          "pred_class": "residential buildings",
+          "confidence": 0.9118936061859131,
+          "true_prob": 0.0630498006939888,
+          "top3": [
+            {
+              "class_id": 7,
+              "class_name": "residential buildings",
+              "prob": 0.9118936061859131
+            },
+            {
+              "class_id": 4,
+              "class_name": "industrial buildings",
+              "prob": 0.0630498006939888
+            },
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.00881917029619217
+            }
+          ]
+        },
+        {
+          "global_index": 11551,
+          "test_position": 3466,
+          "true_id": 4,
+          "pred_id": 7,
+          "true_class": "industrial buildings",
+          "pred_class": "residential buildings",
+          "confidence": 0.9110339879989624,
+          "true_prob": 0.07189884036779404,
+          "top3": [
+            {
+              "class_id": 7,
+              "class_name": "residential buildings",
+              "prob": 0.9110339879989624
+            },
+            {
+              "class_id": 4,
+              "class_name": "industrial buildings",
+              "prob": 0.07189884036779404
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.004743590950965881
+            }
+          ]
+        },
+        {
+          "global_index": 22346,
+          "test_position": 6694,
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "confidence": 0.9077693819999695,
+          "true_prob": 0.07307426631450653,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.9077693819999695
+            },
+            {
+              "class_id": 8,
+              "class_name": "river",
+              "prob": 0.07307426631450653
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.005336708854883909
+            }
+          ]
+        }
+      ]
+    },
+    "linear_probe": {
+      "top1": 78.20987701416016,
+      "error_rate": 21.790122985839844,
+      "num_errors": 1765,
+      "per_class_accuracy": {
+        "annual crop land": 70.66666412353516,
+        "forest": 58.88888931274414,
+        "herbaceous vegetation land": 85.44444274902344,
+        "highway or road": 74.93333435058594,
+        "industrial buildings": 90.93333435058594,
+        "pasture land": 72.5,
+        "permanent crop land": 70.26667022705078,
+        "residential buildings": 93.88888549804688,
+        "river": 75.73332977294922,
+        "sea or lake": 86.77777862548828
+      },
+      "confusion_matrix": [
+        [
+          636,
+          41,
+          2,
+          15,
+          1,
+          28,
+          146,
+          0,
+          12,
+          19
+        ],
+        [
+          0,
+          530,
+          157,
+          1,
+          0,
+          13,
+          1,
+          0,
+          36,
+          162
+        ],
+        [
+          14,
+          85,
+          769,
+          3,
+          0,
+          4,
+          5,
+          1,
+          2,
+          17
+        ],
+        [
+          20,
+          4,
+          12,
+          562,
+          33,
+          17,
+          28,
+          42,
+          32,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          1,
+          682,
+          0,
+          9,
+          40,
+          1,
+          1
+        ],
+        [
+          20,
+          30,
+          23,
+          7,
+          0,
+          435,
+          70,
+          0,
+          13,
+          2
+        ],
+        [
+          104,
+          2,
+          73,
+          18,
+          7,
+          10,
+          527,
+          9,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          19,
+          2,
+          21,
+          0,
+          8,
+          845,
+          0,
+          0
+        ],
+        [
+          28,
+          31,
+          3,
+          55,
+          16,
+          26,
+          13,
+          4,
+          568,
+          6
+        ],
+        [
+          3,
+          41,
+          9,
+          1,
+          0,
+          0,
+          0,
+          0,
+          65,
+          781
+        ]
+      ],
+      "confusion_matrix_normalized": [
+        [
+          0.7066666483879089,
+          0.04555555433034897,
+          0.002222222276031971,
+          0.01666666753590107,
+          0.0011111111380159855,
+          0.031111111864447594,
+          0.162222221493721,
+          0.0,
+          0.013333333656191826,
+          0.021111110225319862
+        ],
+        [
+          0.0,
+          0.5888888835906982,
+          0.17444443702697754,
+          0.0011111111380159855,
+          0.0,
+          0.014444444328546524,
+          0.0011111111380159855,
+          0.0,
+          0.03999999910593033,
+          0.18000000715255737
+        ],
+        [
+          0.015555555932223797,
+          0.09444444626569748,
+          0.8544444441795349,
+          0.0033333334140479565,
+          0.0,
+          0.004444444552063942,
+          0.0055555556900799274,
+          0.0011111111380159855,
+          0.002222222276031971,
+          0.018888888880610466
+        ],
+        [
+          0.02666666731238365,
+          0.005333333276212215,
+          0.01600000075995922,
+          0.7493333220481873,
+          0.04399999976158142,
+          0.02266666665673256,
+          0.03733333200216293,
+          0.0560000017285347,
+          0.04266666620969772,
+          0.0
+        ],
+        [
+          0.02133333310484886,
+          0.0,
+          0.0,
+          0.0013333333190530539,
+          0.909333348274231,
+          0.0,
+          0.012000000104308128,
+          0.0533333346247673,
+          0.0013333333190530539,
+          0.0013333333190530539
+        ],
+        [
+          0.03333333507180214,
+          0.05000000074505806,
+          0.038333334028720856,
+          0.011666666716337204,
+          0.0,
+          0.7250000238418579,
+          0.11666666716337204,
+          0.0,
+          0.021666666492819786,
+          0.0033333334140479565
+        ],
+        [
+          0.13866665959358215,
+          0.0026666666381061077,
+          0.09733333438634872,
+          0.024000000208616257,
+          0.009333333000540733,
+          0.013333333656191826,
+          0.7026666402816772,
+          0.012000000104308128,
+          0.0,
+          0.0
+        ],
+        [
+          0.002222222276031971,
+          0.0033333334140479565,
+          0.021111110225319862,
+          0.002222222276031971,
+          0.023333333432674408,
+          0.0,
+          0.008888889104127884,
+          0.9388889074325562,
+          0.0,
+          0.0
+        ],
+        [
+          0.03733333200216293,
+          0.041333332657814026,
+          0.004000000189989805,
+          0.07333333045244217,
+          0.02133333310484886,
+          0.03466666489839554,
+          0.01733333244919777,
+          0.005333333276212215,
+          0.7573333382606506,
+          0.00800000037997961
+        ],
+        [
+          0.0033333334140479565,
+          0.04555555433034897,
+          0.009999999776482582,
+          0.0011111111380159855,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.07222222536802292,
+          0.8677777647972107
+        ]
+      ],
+      "most_confused_pairs": [
+        {
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "count": 162,
+          "row_rate": 0.18
+        },
+        {
+          "true_id": 1,
+          "pred_id": 2,
+          "true_class": "forest",
+          "pred_class": "herbaceous vegetation land",
+          "count": 157,
+          "row_rate": 0.17444444444444446
+        },
+        {
+          "true_id": 0,
+          "pred_id": 6,
+          "true_class": "annual crop land",
+          "pred_class": "permanent crop land",
+          "count": 146,
+          "row_rate": 0.1622222222222222
+        },
+        {
+          "true_id": 6,
+          "pred_id": 0,
+          "true_class": "permanent crop land",
+          "pred_class": "annual crop land",
+          "count": 104,
+          "row_rate": 0.13866666666666666
+        },
+        {
+          "true_id": 2,
+          "pred_id": 1,
+          "true_class": "herbaceous vegetation land",
+          "pred_class": "forest",
+          "count": 85,
+          "row_rate": 0.09444444444444444
+        },
+        {
+          "true_id": 6,
+          "pred_id": 2,
+          "true_class": "permanent crop land",
+          "pred_class": "herbaceous vegetation land",
+          "count": 73,
+          "row_rate": 0.09733333333333333
+        },
+        {
+          "true_id": 5,
+          "pred_id": 6,
+          "true_class": "pasture land",
+          "pred_class": "permanent crop land",
+          "count": 70,
+          "row_rate": 0.11666666666666667
+        },
+        {
+          "true_id": 9,
+          "pred_id": 8,
+          "true_class": "sea or lake",
+          "pred_class": "river",
+          "count": 65,
+          "row_rate": 0.07222222222222222
+        },
+        {
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "count": 55,
+          "row_rate": 0.07333333333333333
+        },
+        {
+          "true_id": 3,
+          "pred_id": 7,
+          "true_class": "highway or road",
+          "pred_class": "residential buildings",
+          "count": 42,
+          "row_rate": 0.056
+        }
+      ],
+      "highest_confidence_failures": [
+        {
+          "global_index": 3123,
+          "test_position": 945,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.3716402053833008,
+          "true_prob": 0.24817657470703125,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.3716402053833008
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.24817657470703125
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.08421467244625092
+            }
+          ]
+        },
+        {
+          "global_index": 5615,
+          "test_position": 1677,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.366697758436203,
+          "true_prob": 0.25734370946884155,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.366697758436203
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.25734370946884155
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.0809452012181282
+            }
+          ]
+        },
+        {
+          "global_index": 4855,
+          "test_position": 1453,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.35307180881500244,
+          "true_prob": 0.2552810311317444,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.35307180881500244
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.2552810311317444
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.08922693133354187
+            }
+          ]
+        },
+        {
+          "global_index": 4437,
+          "test_position": 1321,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.3507441282272339,
+          "true_prob": 0.2623339891433716,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.3507441282272339
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.2623339891433716
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.08717279881238937
+            }
+          ]
+        },
+        {
+          "global_index": 5530,
+          "test_position": 1649,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.34425055980682373,
+          "true_prob": 0.22836586833000183,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.34425055980682373
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.22836586833000183
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.0934358462691307
+            }
+          ]
+        },
+        {
+          "global_index": 5028,
+          "test_position": 1505,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.3427114188671112,
+          "true_prob": 0.24872572720050812,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.3427114188671112
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.24872572720050812
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.0860971212387085
+            }
+          ]
+        },
+        {
+          "global_index": 4298,
+          "test_position": 1276,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.34130775928497314,
+          "true_prob": 0.26009300351142883,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.34130775928497314
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.26009300351142883
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.09380404651165009
+            }
+          ]
+        },
+        {
+          "global_index": 5631,
+          "test_position": 1684,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.34030747413635254,
+          "true_prob": 0.27023303508758545,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.34030747413635254
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.27023303508758545
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.0874912440776825
+            }
+          ]
+        },
+        {
+          "global_index": 3661,
+          "test_position": 1108,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.3374325931072235,
+          "true_prob": 0.26495611667633057,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.3374325931072235
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.26495611667633057
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.08113075792789459
+            }
+          ]
+        },
+        {
+          "global_index": 4060,
+          "test_position": 1214,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.33684104681015015,
+          "true_prob": 0.2575213611125946,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.33684104681015015
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.2575213611125946
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.08988619595766068
+            }
+          ]
+        },
+        {
+          "global_index": 5957,
+          "test_position": 1781,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.3361932933330536,
+          "true_prob": 0.28544241189956665,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.3361932933330536
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.28544241189956665
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.0780736580491066
+            }
+          ]
+        },
+        {
+          "global_index": 5522,
+          "test_position": 1646,
+          "true_id": 1,
+          "pred_id": 9,
+          "true_class": "forest",
+          "pred_class": "sea or lake",
+          "confidence": 0.33561477065086365,
+          "true_prob": 0.26204079389572144,
+          "top3": [
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.33561477065086365
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.26204079389572144
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.08954855799674988
+            }
+          ]
+        }
+      ]
+    },
+    "coop": {
+      "top1": 84.45678949356079,
+      "error_rate": 15.543210506439209,
+      "num_errors": 1259,
+      "per_class_accuracy": {
+        "annual crop land": 84.0,
+        "forest": 84.11111450195312,
+        "herbaceous vegetation land": 83.77777862548828,
+        "highway or road": 82.0,
+        "industrial buildings": 92.80000305175781,
+        "pasture land": 85.83333587646484,
+        "permanent crop land": 71.06666564941406,
+        "residential buildings": 91.77777862548828,
+        "river": 79.06666564941406,
+        "sea or lake": 88.44444274902344
+      },
+      "confusion_matrix": [
+        [
+          756,
+          1,
+          2,
+          31,
+          9,
+          29,
+          51,
+          0,
+          16,
+          5
+        ],
+        [
+          0,
+          757,
+          73,
+          1,
+          0,
+          18,
+          1,
+          0,
+          21,
+          29
+        ],
+        [
+          8,
+          60,
+          754,
+          2,
+          0,
+          40,
+          11,
+          1,
+          22,
+          2
+        ],
+        [
+          13,
+          1,
+          7,
+          615,
+          26,
+          32,
+          23,
+          11,
+          22,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          3,
+          696,
+          2,
+          13,
+          33,
+          0,
+          1
+        ],
+        [
+          8,
+          20,
+          13,
+          5,
+          3,
+          515,
+          20,
+          0,
+          13,
+          3
+        ],
+        [
+          68,
+          0,
+          57,
+          14,
+          10,
+          57,
+          533,
+          5,
+          6,
+          0
+        ],
+        [
+          1,
+          2,
+          12,
+          3,
+          24,
+          6,
+          16,
+          826,
+          10,
+          0
+        ],
+        [
+          21,
+          14,
+          0,
+          46,
+          12,
+          55,
+          6,
+          2,
+          593,
+          1
+        ],
+        [
+          4,
+          44,
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          52,
+          796
+        ]
+      ],
+      "confusion_matrix_normalized": [
+        [
+          0.8399999737739563,
+          0.0011111111380159855,
+          0.002222222276031971,
+          0.03444444388151169,
+          0.009999999776482582,
+          0.03222222253680229,
+          0.05666666850447655,
+          0.0,
+          0.017777778208255768,
+          0.0055555556900799274
+        ],
+        [
+          0.0,
+          0.8411111235618591,
+          0.0811111107468605,
+          0.0011111111380159855,
+          0.0,
+          0.019999999552965164,
+          0.0011111111380159855,
+          0.0,
+          0.023333333432674408,
+          0.03222222253680229
+        ],
+        [
+          0.008888889104127884,
+          0.06666667014360428,
+          0.8377777934074402,
+          0.002222222276031971,
+          0.0,
+          0.04444444552063942,
+          0.012222222052514553,
+          0.0011111111380159855,
+          0.024444444105029106,
+          0.002222222276031971
+        ],
+        [
+          0.01733333244919777,
+          0.0013333333190530539,
+          0.009333333000540733,
+          0.8199999928474426,
+          0.03466666489839554,
+          0.04266666620969772,
+          0.030666666105389595,
+          0.014666666276752949,
+          0.029333332553505898,
+          0.0
+        ],
+        [
+          0.0026666666381061077,
+          0.0,
+          0.0,
+          0.004000000189989805,
+          0.9279999732971191,
+          0.0026666666381061077,
+          0.01733333244919777,
+          0.04399999976158142,
+          0.0,
+          0.0013333333190530539
+        ],
+        [
+          0.013333333656191826,
+          0.03333333507180214,
+          0.021666666492819786,
+          0.008333333767950535,
+          0.004999999888241291,
+          0.8583333492279053,
+          0.03333333507180214,
+          0.0,
+          0.021666666492819786,
+          0.004999999888241291
+        ],
+        [
+          0.09066666662693024,
+          0.0,
+          0.07599999755620956,
+          0.018666666001081467,
+          0.013333333656191826,
+          0.07599999755620956,
+          0.7106666564941406,
+          0.006666666828095913,
+          0.00800000037997961,
+          0.0
+        ],
+        [
+          0.0011111111380159855,
+          0.002222222276031971,
+          0.013333333656191826,
+          0.0033333334140479565,
+          0.02666666731238365,
+          0.006666666828095913,
+          0.017777778208255768,
+          0.9177777767181396,
+          0.011111111380159855,
+          0.0
+        ],
+        [
+          0.02800000086426735,
+          0.018666666001081467,
+          0.0,
+          0.06133333221077919,
+          0.01600000075995922,
+          0.07333333045244217,
+          0.00800000037997961,
+          0.0026666666381061077,
+          0.7906666398048401,
+          0.0013333333190530539
+        ],
+        [
+          0.004444444552063942,
+          0.04888888821005821,
+          0.002222222276031971,
+          0.0011111111380159855,
+          0.0,
+          0.0011111111380159855,
+          0.0,
+          0.0,
+          0.057777777314186096,
+          0.8844444155693054
+        ]
+      ],
+      "most_confused_pairs": [
+        {
+          "true_id": 1,
+          "pred_id": 2,
+          "true_class": "forest",
+          "pred_class": "herbaceous vegetation land",
+          "count": 73,
+          "row_rate": 0.0811111111111111
+        },
+        {
+          "true_id": 6,
+          "pred_id": 0,
+          "true_class": "permanent crop land",
+          "pred_class": "annual crop land",
+          "count": 68,
+          "row_rate": 0.09066666666666667
+        },
+        {
+          "true_id": 2,
+          "pred_id": 1,
+          "true_class": "herbaceous vegetation land",
+          "pred_class": "forest",
+          "count": 60,
+          "row_rate": 0.06666666666666667
+        },
+        {
+          "true_id": 6,
+          "pred_id": 2,
+          "true_class": "permanent crop land",
+          "pred_class": "herbaceous vegetation land",
+          "count": 57,
+          "row_rate": 0.076
+        },
+        {
+          "true_id": 6,
+          "pred_id": 5,
+          "true_class": "permanent crop land",
+          "pred_class": "pasture land",
+          "count": 57,
+          "row_rate": 0.076
+        },
+        {
+          "true_id": 8,
+          "pred_id": 5,
+          "true_class": "river",
+          "pred_class": "pasture land",
+          "count": 55,
+          "row_rate": 0.07333333333333333
+        },
+        {
+          "true_id": 9,
+          "pred_id": 8,
+          "true_class": "sea or lake",
+          "pred_class": "river",
+          "count": 52,
+          "row_rate": 0.057777777777777775
+        },
+        {
+          "true_id": 0,
+          "pred_id": 6,
+          "true_class": "annual crop land",
+          "pred_class": "permanent crop land",
+          "count": 51,
+          "row_rate": 0.056666666666666664
+        },
+        {
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "count": 46,
+          "row_rate": 0.06133333333333333
+        },
+        {
+          "true_id": 9,
+          "pred_id": 1,
+          "true_class": "sea or lake",
+          "pred_class": "forest",
+          "count": 44,
+          "row_rate": 0.04888888888888889
+        }
+      ],
+      "highest_confidence_failures": [
+        {
+          "global_index": 22349,
+          "test_position": 6695,
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "confidence": 0.999982476234436,
+          "true_prob": 6.494011813629186e-06,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.999982476234436
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 6.5469430410303175e-06
+            },
+            {
+              "class_id": 8,
+              "class_name": "river",
+              "prob": 6.494011813629186e-06
+            }
+          ]
+        },
+        {
+          "global_index": 16938,
+          "test_position": 5066,
+          "true_id": 6,
+          "pred_id": 2,
+          "true_class": "permanent crop land",
+          "pred_class": "herbaceous vegetation land",
+          "confidence": 0.9997525811195374,
+          "true_prob": 5.6770163610053714e-06,
+          "top3": [
+            {
+              "class_id": 2,
+              "class_name": "herbaceous vegetation land",
+              "prob": 0.9997525811195374
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.0001574221096234396
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 4.96676038892474e-05
+            }
+          ]
+        },
+        {
+          "global_index": 23932,
+          "test_position": 7180,
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "confidence": 0.9997078776359558,
+          "true_prob": 1.7075390132959e-05,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.9997078776359558
+            },
+            {
+              "class_id": 4,
+              "class_name": "industrial buildings",
+              "prob": 0.00025850252131931484
+            },
+            {
+              "class_id": 8,
+              "class_name": "river",
+              "prob": 1.7075390132959e-05
+            }
+          ]
+        },
+        {
+          "global_index": 16587,
+          "test_position": 4958,
+          "true_id": 6,
+          "pred_id": 2,
+          "true_class": "permanent crop land",
+          "pred_class": "herbaceous vegetation land",
+          "confidence": 0.999488353729248,
+          "true_prob": 0.00032218307023867965,
+          "top3": [
+            {
+              "class_id": 2,
+              "class_name": "herbaceous vegetation land",
+              "prob": 0.999488353729248
+            },
+            {
+              "class_id": 6,
+              "class_name": "permanent crop land",
+              "prob": 0.00032218307023867965
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 8.640121086500585e-05
+            }
+          ]
+        },
+        {
+          "global_index": 23558,
+          "test_position": 7067,
+          "true_id": 8,
+          "pred_id": 3,
+          "true_class": "river",
+          "pred_class": "highway or road",
+          "confidence": 0.9994148015975952,
+          "true_prob": 0.00018115158309228718,
+          "top3": [
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.9994148015975952
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.0003939213929697871
+            },
+            {
+              "class_id": 8,
+              "class_name": "river",
+              "prob": 0.00018115158309228718
+            }
+          ]
+        },
+        {
+          "global_index": 16502,
+          "test_position": 4937,
+          "true_id": 6,
+          "pred_id": 2,
+          "true_class": "permanent crop land",
+          "pred_class": "herbaceous vegetation land",
+          "confidence": 0.9993884563446045,
+          "true_prob": 0.00016513120499439538,
+          "top3": [
+            {
+              "class_id": 2,
+              "class_name": "herbaceous vegetation land",
+              "prob": 0.9993884563446045
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.0002848458825610578
+            },
+            {
+              "class_id": 6,
+              "class_name": "permanent crop land",
+              "prob": 0.00016513120499439538
+            }
+          ]
+        },
+        {
+          "global_index": 24646,
+          "test_position": 7370,
+          "true_id": 9,
+          "pred_id": 8,
+          "true_class": "sea or lake",
+          "pred_class": "river",
+          "confidence": 0.9987882971763611,
+          "true_prob": 0.0008671918767504394,
+          "top3": [
+            {
+              "class_id": 8,
+              "class_name": "river",
+              "prob": 0.9987882971763611
+            },
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.0008671918767504394
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.00016501660866197199
+            }
+          ]
+        },
+        {
+          "global_index": 24852,
+          "test_position": 7439,
+          "true_id": 9,
+          "pred_id": 8,
+          "true_class": "sea or lake",
+          "pred_class": "river",
+          "confidence": 0.9983425140380859,
+          "true_prob": 0.0014033208135515451,
+          "top3": [
+            {
+              "class_id": 8,
+              "class_name": "river",
+              "prob": 0.9983425140380859
+            },
+            {
+              "class_id": 9,
+              "class_name": "sea or lake",
+              "prob": 0.0014033208135515451
+            },
+            {
+              "class_id": 2,
+              "class_name": "herbaceous vegetation land",
+              "prob": 0.00016788014909252524
+            }
+          ]
+        },
+        {
+          "global_index": 13123,
+          "test_position": 3927,
+          "true_id": 4,
+          "pred_id": 6,
+          "true_class": "industrial buildings",
+          "pred_class": "permanent crop land",
+          "confidence": 0.9983249306678772,
+          "true_prob": 0.0001480929204262793,
+          "top3": [
+            {
+              "class_id": 6,
+              "class_name": "permanent crop land",
+              "prob": 0.9983249306678772
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.0013078361516818404
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.0001832198176998645
+            }
+          ]
+        },
+        {
+          "global_index": 17302,
+          "test_position": 5177,
+          "true_id": 6,
+          "pred_id": 0,
+          "true_class": "permanent crop land",
+          "pred_class": "annual crop land",
+          "confidence": 0.9977904558181763,
+          "true_prob": 0.002159830881282687,
+          "top3": [
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.9977904558181763
+            },
+            {
+              "class_id": 6,
+              "class_name": "permanent crop land",
+              "prob": 0.002159830881282687
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 2.6628036721376702e-05
+            }
+          ]
+        },
+        {
+          "global_index": 17997,
+          "test_position": 5400,
+          "true_id": 6,
+          "pred_id": 2,
+          "true_class": "permanent crop land",
+          "pred_class": "herbaceous vegetation land",
+          "confidence": 0.9976982474327087,
+          "true_prob": 0.000111369437945541,
+          "top3": [
+            {
+              "class_id": 2,
+              "class_name": "herbaceous vegetation land",
+              "prob": 0.9976982474327087
+            },
+            {
+              "class_id": 1,
+              "class_name": "forest",
+              "prob": 0.0014650305965915322
+            },
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.0004190103500150144
+            }
+          ]
+        },
+        {
+          "global_index": 10523,
+          "test_position": 3172,
+          "true_id": 3,
+          "pred_id": 5,
+          "true_class": "highway or road",
+          "pred_class": "pasture land",
+          "confidence": 0.9976929426193237,
+          "true_prob": 0.0017470763996243477,
+          "top3": [
+            {
+              "class_id": 5,
+              "class_name": "pasture land",
+              "prob": 0.9976929426193237
+            },
+            {
+              "class_id": 3,
+              "class_name": "highway or road",
+              "prob": 0.0017470763996243477
+            },
+            {
+              "class_id": 0,
+              "class_name": "annual crop land",
+              "prob": 0.0002975153911393136
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "per_class_comparison": {
+    "annual crop land": {
+      "zeroshot": 68.22222137451172,
+      "linear_probe": 70.66666412353516,
+      "coop": 84.0,
+      "delta_coop_vs_zeroshot": 15.777778625488281,
+      "delta_coop_vs_linear_probe": 13.333335876464844
+    },
+    "forest": {
+      "zeroshot": 36.11111068725586,
+      "linear_probe": 58.88888931274414,
+      "coop": 84.11111450195312,
+      "delta_coop_vs_zeroshot": 48.000003814697266,
+      "delta_coop_vs_linear_probe": 25.222225189208984
+    },
+    "herbaceous vegetation land": {
+      "zeroshot": 6.666666507720947,
+      "linear_probe": 85.44444274902344,
+      "coop": 83.77777862548828,
+      "delta_coop_vs_zeroshot": 77.11111211776733,
+      "delta_coop_vs_linear_probe": -1.6666641235351562
+    },
+    "highway or road": {
+      "zeroshot": 71.5999984741211,
+      "linear_probe": 74.93333435058594,
+      "coop": 82.0,
+      "delta_coop_vs_zeroshot": 10.400001525878906,
+      "delta_coop_vs_linear_probe": 7.0666656494140625
+    },
+    "industrial buildings": {
+      "zeroshot": 80.26667022705078,
+      "linear_probe": 90.93333435058594,
+      "coop": 92.80000305175781,
+      "delta_coop_vs_zeroshot": 12.533332824707031,
+      "delta_coop_vs_linear_probe": 1.866668701171875
+    },
+    "pasture land": {
+      "zeroshot": 53.16666793823242,
+      "linear_probe": 72.5,
+      "coop": 85.83333587646484,
+      "delta_coop_vs_zeroshot": 32.66666793823242,
+      "delta_coop_vs_linear_probe": 13.333335876464844
+    },
+    "permanent crop land": {
+      "zeroshot": 13.333333015441895,
+      "linear_probe": 70.26667022705078,
+      "coop": 71.06666564941406,
+      "delta_coop_vs_zeroshot": 57.73333263397217,
+      "delta_coop_vs_linear_probe": 0.7999954223632812
+    },
+    "residential buildings": {
+      "zeroshot": 95.55555725097656,
+      "linear_probe": 93.88888549804688,
+      "coop": 91.77777862548828,
+      "delta_coop_vs_zeroshot": -3.7777786254882812,
+      "delta_coop_vs_linear_probe": -2.1111068725585938
+    },
+    "river": {
+      "zeroshot": 46.0,
+      "linear_probe": 75.73332977294922,
+      "coop": 79.06666564941406,
+      "delta_coop_vs_zeroshot": 33.06666564941406,
+      "delta_coop_vs_linear_probe": 3.3333358764648438
+    },
+    "sea or lake": {
+      "zeroshot": 12.0,
+      "linear_probe": 86.77777862548828,
+      "coop": 88.44444274902344,
+      "delta_coop_vs_zeroshot": 76.44444274902344,
+      "delta_coop_vs_linear_probe": 1.6666641235351562
+    }
+  },
+  "error_breakdown": {
+    "venn": {
+      "all_correct": 3231,
+      "all_wrong": 702,
+      "only_zeroshot_correct": 244,
+      "only_linear_probe_correct": 249,
+      "only_coop_correct": 488,
+      "zeroshot_and_linear_probe_only": 64,
+      "zeroshot_and_coop_only": 331,
+      "linear_probe_and_coop_only": 2791
+    },
+    "pairwise": {
+      "coop_vs_zeroshot": {
+        "n_total": 8100,
+        "both_correct": 3562,
+        "a_only_correct": 308,
+        "b_only_correct": 3279,
+        "both_wrong": 951,
+        "same_wrong_pred": 414,
+        "net_gain_b_over_a": 2971,
+        "mcnemar_chi2": 2459.1301923613046
+      },
+      "coop_vs_linear_probe": {
+        "n_total": 8100,
+        "both_correct": 6022,
+        "a_only_correct": 313,
+        "b_only_correct": 819,
+        "both_wrong": 946,
+        "same_wrong_pred": 704,
+        "net_gain_b_over_a": 506,
+        "mcnemar_chi2": 225.28710247349824
+      },
+      "linear_probe_vs_zeroshot": {
+        "n_total": 8100,
+        "both_correct": 3295,
+        "a_only_correct": 575,
+        "b_only_correct": 3040,
+        "both_wrong": 1190,
+        "same_wrong_pred": 349,
+        "net_gain_b_over_a": 2465,
+        "mcnemar_chi2": 1679.473305670816
+      }
+    }
+  },
+  "model": "openai/clip-vit-base-patch16",
+  "shots": 16,
+  "seed": 42,
+  "val_shots": 4,
+  "zeroshot_template": "a centered satellite photo of {}.",
+  "linear_probe_C": 1.0,
+  "coop_checkpoint": "checkpoints/coop/k16_seed42.pt",
+  "num_classes": 10
+}

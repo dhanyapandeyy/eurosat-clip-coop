@@ -70,43 +70,54 @@ tests/                           Synthetic CPU unit tests (< 10 s, zero dataset 
 
 ## 4. Results
 
-*Run `bash scripts/run_all.sh` on a Colab T4 GPU to populate the tables below from `results/*.json`.*
+All numbers below are from a full Google Colab T4 sweep on the 8,100-image EuroSAT test split (`results/*.json`).
 
 ### Table 1: Zero-Shot CLIP Prompt Sensitivity (`results/zeroshot.json`, $N_{\text{test}} = 8{,}100$)
 
 | Prompt Template | Test Top-1 (%) | Worst Class (%) | Best Class (%) |
 | :--- | :---: | :---: | :---: |
-| `"{}"` | XX.XX | XX.XX | XX.XX |
-| `"a photo of {}."` | XX.XX | XX.XX | XX.XX |
-| `"a centered satellite photo of {}."` | XX.XX | XX.XX | XX.XX |
-| `"a satellite image of {}."` | XX.XX | XX.XX | XX.XX |
-| Embedding Ensemble (4 templates) | XX.XX | XX.XX | XX.XX |
+| `"{}"` | 46.63 | 0.33 (`herbaceous vegetation`) | 94.56 (`sea or lake`) |
+| `"a photo of {}."` | 41.06 | 0.17 (`pasture land`) | 85.22 (`residential buildings`) |
+| `"a centered satellite photo of {}."` | **47.78** | 6.67 (`herbaceous vegetation`) | 95.56 (`residential buildings`) |
+| `"a satellite image of {}."` | 47.74 | 0.33 (`herbaceous vegetation`) | 95.22 (`residential buildings`) |
+| Embedding Ensemble (4 templates) | 45.42 | 0.78 (`herbaceous vegetation`) | 94.44 (`residential buildings`) |
 
 ### Table 2: Few-Shot Scaling on EuroSAT (`results/linear_probe.json`, `results/coop.json`, 3 seeds)
 
 | Method | Validation Protocol | 1-shot | 4-shot | 8-shot | 16-shot |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| Zero-Shot CLIP (`centered satellite`) | None | XX.XX | XX.XX | XX.XX | XX.XX |
-| Linear Probe | Few-shot (`min(k, 4)`) | XX.XX +/- X.XX | XX.XX +/- X.XX | XX.XX +/- X.XX | XX.XX +/- X.XX |
-| CoOp (best val) | Few-shot (`min(k, 4)`) | XX.XX +/- X.XX | XX.XX +/- X.XX | XX.XX +/- X.XX | XX.XX +/- X.XX |
-| CoOp (last epoch) | None (Zhou et al.) | XX.XX +/- X.XX | XX.XX +/- X.XX | XX.XX +/- X.XX | XX.XX +/- X.XX |
-| Linear Probe (`--full-val`) | Full val (2,700) | XX.XX +/- X.XX | XX.XX +/- X.XX | XX.XX +/- X.XX | XX.XX +/- X.XX |
-| CoOp (`--full-val`) | Full val (2,700) | XX.XX +/- X.XX | XX.XX +/- X.XX | XX.XX +/- X.XX | XX.XX +/- X.XX |
+| Zero-Shot CLIP (`centered satellite`) | None | 47.78 | 47.78 | 47.78 | 47.78 |
+| Linear Probe | Few-shot (`min(k, 4)`) | 49.23 ± 3.94 | **72.72 ± 4.42** | **81.91 ± 1.59** | 82.52 ± 3.18 |
+| CoOp (best val) | Few-shot (`min(k, 4)`) | 52.32 ± 0.71 | 71.52 ± 5.00 | 77.88 ± 1.64 | 83.41 ± 1.36 |
+| CoOp (last epoch) | None (Zhou et al.) | **55.81 ± 6.42** | 70.83 ± 4.97 | 80.02 ± 2.42 | **84.50 ± 0.51** |
+| Linear Probe (`--full-val`) | Full val (2,700) | 52.15 ± 4.75 | 72.72 ± 4.42 | 81.91 ± 1.59 | **85.52 ± 0.28** |
+| CoOp (`--full-val`) | Full val (2,700) | **60.12 ± 1.03** | 72.14 ± 4.59 | 80.38 ± 2.12 | 84.62 ± 0.57 |
 
 ### Table 3: Base-to-Novel Generalization (`results/base_to_novel.json`, 16-shot, 3 seeds)
 
 | Method | Base (5 classes) (%) | Novel (5 classes) (%) | Harmonic Mean $H$ (%) |
 | :--- | :---: | :---: | :---: |
-| Zero-Shot CLIP (`centered satellite`) | XX.XX | XX.XX | XX.XX |
-| CoOp (16-shot, $M=16$) | XX.XX +/- X.XX | XX.XX +/- X.XX | XX.XX |
+| Zero-Shot CLIP (`centered satellite`) | 57.12 | **63.05** | 59.94 |
+| CoOp (16-shot, $M=16$) | **90.61 ± 0.29** | 56.91 ± 4.93 | **69.91** |
 
 ### Table 4: Diagnostic Error Breakdown (`results/error_analysis.json`, 16-shot, seed 42, $N_{\text{test}} = 8{,}100$)
 
 | Method | Test Top-1 (%) | Errors | Top Confused Pair (True -> Pred) | Resolved vs. ZS | Regressed vs. ZS | McNemar $\chi^2$ |
 | :--- | :---: | :---: | :--- | :---: | :---: | :---: |
-| Zero-Shot CLIP | XX.XX | XXXX | `ClassA -> ClassB (XXX)` | -- | -- | -- |
-| Linear Probe | XX.XX | XXXX | `ClassA -> ClassB (XXX)` | +XXXX | -XXX | XXX.XX |
-| CoOp | XX.XX | XXXX | `ClassA -> ClassB (XXX)` | +XXXX | -XXX | XXX.XX |
+| Zero-Shot CLIP | 47.78 | 4,230 | `sea or lake -> highway or road (637)` | -- | -- | -- |
+| Linear Probe (`C=1.0`) | 78.21 | 1,765 | `forest -> sea or lake (162)` | +3,040 | -575 | 1679.47 |
+| CoOp | **84.46** | **1,259** | `forest -> herbaceous vegetation (73)` | +3,279 | -308 | 2459.13 |
+
+### Key Findings
+
+- **1-Shot CoOp vs. Linear Probe:** In the ultra-low-data regime ($k=1$, 10 training images total), CoOp outperforms linear probing under every validation protocol: **52.32 ± 0.71%** vs. **49.23 ± 3.94%** under strict few-shot validation (+3.09 pp, 5.5x lower variance), **55.81 ± 6.42%** at last epoch, and **60.12 ± 1.03%** vs. **52.15 ± 4.75%** under `--full-val` (+7.97 pp). Logistic regression must fit 5,130 classifier weights from 10 points, whereas CoOp preserves CLIP's frozen class-name text geometry and adapts only 16 shared context vectors. At $k \in \{4, 8\}$ linear probing catches up, and at $k=16$ with reliable regularization selection (`--full-val`, `C=100.0`), linear probing (**85.52 ± 0.28%**) slightly edges out cached-feature CoOp (**84.62 ± 0.57%**), reflecting the absence of per-epoch random crop/flip augmentation in cached-feature training.
+- **Strict Few-Shot Validation (`val_shots=4`) vs. `--full-val` Ablation:** Selecting hyperparameters or checkpoints on $\min(k, 4)$ validation images per class introduces substantial model-selection noise. At $k=1$ (10 validation images, accuracy quantized to 10% increments), few-shot validation triggers premature CoOp stopping (epochs 3, 3, 20), losing **-7.80 pp** vs. `--full-val` (52.32% vs. 60.12%) and **-3.49 pp** vs. simply taking the final annealed epoch (55.81%). For 16-shot linear probing on seed 42, a tie at 80.0% validation accuracy selects `C=1.0` (78.21% test) instead of `C=100.0` (85.15% test), reducing 3-seed mean from 85.52 ± 0.28% to 82.52 ± 3.18%. At $k \in \{8, 16\}$, CoOp's last-epoch model (80.02%, 84.50%) nearly matches `--full-val` (80.38%, 84.62%) with zero validation overhead, empirically justifying Zhou et al.'s last-epoch protocol.
+- **Base-to-Novel Overfitting Trade-off:** Training 16-shot CoOp on the 5 base classes lifts Base accuracy by **+33.49 pp** (57.12% -> 90.61 ± 0.29%) and raises Harmonic Mean $H$ by **+9.97 pp** (59.94% -> 69.91%), but degrades unseen Novel accuracy by **-6.14 pp** (63.05% -> 56.91 ± 4.93%). Per-seed checkpoint epochs expose the mechanism directly: `seed=2026` (`best_epoch=17`) preserves Novel accuracy at **63.33%** ($H = 74.49\%$), `seed=123` (`best_epoch=30`) drops to **56.03%** ($H = 69.36\%$), and `seed=42` (`best_epoch=199`) overfits most severely to **51.36%** ($H = 65.50\%$) despite identical ~90.4% Base accuracy.
+- **Zero-Shot Prompt Sensitivity & Domain Shift:** Satellite-specific phrasing (`"a centered satellite photo of {}."`, 47.78%; `"a satellite image of {}."`, 47.74%) beats generic `"a photo of {}."` (41.06%) by **+6.72 pp**. Averaging all four templates into the embedding ensemble drops accuracy to 45.42% because generic prompts dilute satellite context. Without adaptation, Zero-Shot collapses on `herbaceous vegetation land` (6.67%), `sea or lake` (12.00%, 70.8% misclassified as `highway or road`), and `permanent crop land` (13.33%), all of which jump by +57.7 to +77.1 pp under 16-shot CoOp.
+- **Paired Statistical Significance (McNemar's Test, 16-shot, seed 42):** On the identical 8,100 test images, CoOp resolves 3,279 Zero-Shot errors while introducing 308 regressions (net +2,971; Edwards continuity-corrected $\chi^2 = 2459.13$, $p \ll 10^{-100}$). Against the 16-shot Linear Probe on seed 42 (`C=1.0`), CoOp resolves 819 errors with 313 regressions (net +506; $\chi^2 = 225.29$, $p \ll 10^{-50}$), with largest per-class gains on `forest` (+25.22 pp), `annual crop land` (+13.33 pp), and `pasture land` (+13.33 pp). Across all three methods, 3,231 samples are universally correct, 702 remain universally misclassified, and 488 are solved exclusively by CoOp (vs. 249 Linear-Probe-only and 244 Zero-Shot-only).
+
+![Few-Shot Accuracy Curve](results/figures/fewshot_curve.png)
+![Base-to-Novel Generalization](results/figures/base_to_novel.png)
 
 ---
 
@@ -161,4 +172,11 @@ python -m src.eval.plot_results --config configs/default.yaml
 - `confusion_matrix.png` and `confusion_matrix_comparison.png`: Primary CoOp normalized confusion matrix and 3-panel side-by-side comparison across all three methods.
 - `failure_cases.png`: $3 \times 4$ visual grid of the 12 highest-confidence misclassified Sentinel-2 patches annotated with true class, predicted class, and top-3 probabilities.
 
-On EuroSAT RGB (`64x64`, 10 m/pixel), residual errors even after 16-shot adaptation are typically concentrated among spectrally and structurally adjacent land-cover classes—most notably `AnnualCrop` vs. `PermanentCrop` (phenological similarity without multi-temporal or NIR/SWIR bands), `HerbaceousVegetation` vs. `Pasture`, and narrow linear corridors (`Highway` vs. `River`). Base-to-Novel evaluation additionally exposes CoOp's base-class overfitting trade-off, where optimizing $V$ solely on the 5 base classes can depress novel-class accuracy relative to Zero-Shot CLIP despite large base-class gains.
+Observed residual errors after 16-shot CoOp adaptation (1,259 / 8,100 test samples, seed 42) concentrate sharply along spectrally and geometrically adjacent land-cover boundaries in 10 m/pixel RGB imagery:
+
+- **Vegetation and crop confusion:** The top three off-diagonal pairs for 16-shot CoOp are `forest -> herbaceous vegetation land` (73 errors, 8.1%), `permanent crop land -> annual crop land` (68 errors, 9.1%), and `herbaceous vegetation land -> forest` (60 errors, 6.7%). `permanent crop land` remains the lowest-accuracy class overall (71.07%), reflecting phenological ambiguity in single-date RGB patches without NIR/SWIR or multi-temporal channels.
+- **High-confidence linear-corridor failures:** Of CoOp's top five highest-confidence misclassifications (99.94%--100.0% softmax probability under CLIP's $\exp(s) \approx 100$ logit scale), three are `river -> highway or road` (narrow linear corridors at `64x64` resolution) and two are `permanent crop land -> herbaceous vegetation land`.
+- **Shared error structure:** Of the 946 test images misclassified by both Linear Probe and CoOp, 704 (74.4%) receive the exact same wrong class prediction, indicating that remaining errors are dominated by frozen ViT-B/16 visual feature overlap rather than prompt-optimization noise.
+
+![Confusion Matrix Comparison](results/figures/confusion_matrix_comparison.png)
+![Highest-Confidence Failure Cases](results/figures/failure_cases.png)

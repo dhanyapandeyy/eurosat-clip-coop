@@ -1,0 +1,80 @@
+{
+  "model": "openai/clip-vit-base-patch16",
+  "shots": 16,
+  "val_shots": 4,
+  "base_classes": [
+    "annual crop land",
+    "forest",
+    "herbaceous vegetation land",
+    "highway or road",
+    "industrial buildings"
+  ],
+  "novel_classes": [
+    "pasture land",
+    "permanent crop land",
+    "residential buildings",
+    "river",
+    "sea or lake"
+  ],
+  "zeroshot": {
+    "template": "a centered satellite photo of {}.",
+    "base": {
+      "top1": 57.11904764175415,
+      "per_class": {
+        "annual crop land": 71.77777862548828,
+        "forest": 38.0,
+        "herbaceous vegetation land": 11.55555534362793,
+        "highway or road": 75.46666717529297,
+        "industrial buildings": 98.80000305175781
+      }
+    },
+    "novel": {
+      "top1": 63.05127739906311,
+      "per_class": {
+        "pasture land": 67.33333587646484,
+        "permanent crop land": 64.80000305175781,
+        "residential buildings": 97.77777862548828,
+        "river": 62.266666412353516,
+        "sea or lake": 24.66666603088379
+      }
+    },
+    "H": 59.93873972475775
+  },
+  "coop": {
+    "runs": [
+      {
+        "seed": 42,
+        "best_epoch": 199,
+        "val_acc": 80.0000011920929,
+        "base": 90.40476083755493,
+        "novel": 51.35897397994995,
+        "H": 65.50470422490952
+      },
+      {
+        "seed": 123,
+        "best_epoch": 30,
+        "val_acc": 94.9999988079071,
+        "base": 91.02380871772766,
+        "novel": 56.025636196136475,
+        "H": 69.35989177508712
+      },
+      {
+        "seed": 2026,
+        "best_epoch": 17,
+        "val_acc": 94.9999988079071,
+        "base": 90.40476083755493,
+        "novel": 63.333332538604736,
+        "H": 74.48557030284827
+      }
+    ],
+    "base": {
+      "mean": 90.61111013094585,
+      "std": 0.2918219692995295
+    },
+    "novel": {
+      "mean": 56.905980904897056,
+      "std": 4.9279861219697265
+    },
+    "H": 69.90802308635921
+  }
+}
